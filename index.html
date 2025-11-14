@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atelier  monarc </title>
+    <style>
+        /* === STYLES GÉNÉRAUX === */
+        :root {
+            --primary-color: #2b0a05; /* Marron bois */
+            --secondary-color: #D2691E; /* Brun chocolat */
+            --accent-color: #CD853F; /* Pérou */
+            --light-color: #F5DEB3; /* Blé */
+            --dark-color: #654321; /* Brun foncé */
+            --text-color: #333;
+            --white: #FFF;
+            --gray: #F4F4F4;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--white);
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* === HEADER === */
+        header {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-img {
+            width: 60px;
+            height: 60px;
+            background-color: var(--secondary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: bold;
+            border-radius: 5px;
+            font-size: 1.5rem;
+            margin-right: 10px;
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .devise {
+            font-style: italic;
+            font-size: 0.9rem;
+            margin-top: 5px;
+            color: var(--light-color);
+        }
+
+        /* === NAVIGATION === */
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+
+        nav ul li a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: bold;
+            padding: 0.5rem 0;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--light-color);
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--light-color);
+            transition: width 0.3s;
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        nav ul li a:visited {
+            color: var(--light-color);
+        }
+
+        .current-page {
+            color: var(--light-color) !important;
+        }
+
+        .current-page::after {
+            width: 100% !important;
+        }
+
+        /* === HERO SECTION === */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%238B4513"/><path d="M0,0 L100,100 M100,0 L0,100" stroke="%23654321" stroke-width="2"/></svg>');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            text-align: center;
+            padding: 5rem 0;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: var(--white);
+            padding: 0.8rem 1.5rem;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-color);
+        }
+
+        /* === SECTIONS GÉNÉRAUX === */
+        section {
+            padding: 4rem 0;
+        }
+
+        section:nth-child(even) {
+            background-color: var(--gray);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2rem;
+            color: var(--primary-color);
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 3px;
+            background-color: var(--secondary-color);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* === SERVICES === */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background-color: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .service-img {
+            height: 200px;
+            background-color: var(--accent-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: bold;
+        }
+
+        .service-content {
+            padding: 1.5rem;
+        }
+
+        .service-content h3 {
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        /* === RÉALISATIONS === */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .gallery-item {
+            height: 200px;
+            background-color: var(--light-color);
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark-color);
+            font-weight: bold;
+            transition: transform 0.3s;
+        }
+        .gallery-item2{
+           height: 200px;
+            background-color: var(--light-color);
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark-color);
+            font-weight: bold;
+            transition: transform 0.3s;
+            
+
+        }
+        .gallery-item3{
+           height: 200px;
+            background-color: var(--light-color);
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark-color);
+            font-weight: bold;
+            transition: transform 0.3s;
+        }
+        .gallery-item4{
+           height: 200px;
+            background-color: var(--light-color);
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark-color);
+            font-weight: bold;
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        /* === À PROPOS === */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text p {
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+
+        .about-image {
+            height: 300px;
+            background-color: var(--accent-color);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: bold;
+        }
+
+        /* === VISION MISSION OBJECTIFS === */
+        .vm-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .vm-card {
+            background-color: var(--white);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .vm-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .vm-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--secondary-color);
+        }
+
+        /* === PARTENAIRES === */
+        .partners-grid {
+            display:card;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .partner-logo {
+            height: 100px;
+            background-color: var(--light-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 5px;
+            font-weight: bold;
+            color: var(--dark-color);
+        }
+
+        /* === CONTACT === */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-info {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 2rem;
+            border-radius: 8px;
+        }
+
+        .contact-info h3 {
+            margin-bottom: 1.5rem;
+            color: var(--light-color);
+        }
+
+        .contact-details {
+            margin-bottom: 2rem;
+        }
+
+        .contact-details p {
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .contact-details i {
+            margin-right: 10px;
+            width: 20px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background-color: var(--light-color);
+            color: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+
+        .social-links a:hover {
+            background-color: var(--accent-color);
+            color: var(--white);
+        }
+
+        /* === FORMULAIRE === */
+        .contact-form {
+            background-color: var(--white);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: inherit;
+        }
+
+        .form-group textarea {
+            height: 150px;
+            resize: vertical;
+        }
+
+        /* === FOOTER === */
+        footer {
+            background-color: var(--dark-color);
+            color: var(--white);
+            padding: 3rem 0 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: var(--light-color);
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-section p, .footer-section a {
+            color: var(--light-color);
+            margin-bottom: 0.5rem;
+            display: block;
+            text-decoration: none;
+        }
+
+        .footer-section a:hover {
+            text-decoration: underline;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.9rem;
+        }
+
+        .authors {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        /* === BARRE DE PROGRESSION === */
+        .progress-container {
+            width: 100%;
+            background-color: #f1f1f1;
+            border-radius: 5px;
+            margin: 2rem 0;
+        }
+
+        .progress-bar {
+            width: 75%;
+            height: 20px;
+            background-color: var(--secondary-color);
+            border-radius: 5px;
+            text-align: center;
+            line-height: 20px;
+            color: white;
+            transition: width 0.5s;
+        }
+
+        /* === RESPONSIVE DESIGN === */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+            }
+
+            nav ul {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            nav ul li {
+                margin: 0.5rem;
+            }
+
+            .about-content,
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+        }
+
+        /* === STYLES SPÉCIFIQUES POUR ÉLÉMENTS HTML === */
+        .rounded-paragraph {
+            border: 2px solid var(--primary-color);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            background-color: var(--light-color);
+        }
+
+        .bold-html {
+            font-weight: bold;
+        }
+
+        .bold-css {
+            font-weight: 700;
+        }
+
+        .italic-html {
+            font-style: italic;
+        }
+
+        .italic-css {
+            font-style: oblique;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin: 2rem 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 2rem;
+        }
+
+        table caption {
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        .background-custom {
+            background-color: var(--light-color);
+            padding: 2rem;
+            border-radius: 8px;
+        }
+
+        .background-image {
+            background: url('image/img2.jpg');
+            background-size: cover;
+            padding: 2rem;
+            border-radius: 8px;
+            color: var(--dark-color);
+        }
+
+        .positioned-element {
+            position: relative;
+            background-color: var(--accent-color);
+            color: white;
+            padding: 1rem;
+            border-radius: 5px;
+            margin: 2rem 0;
+        }
+
+        .positioned-element::after {
+            content: "Élément positionné";
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 3px;
+            font-size: 0.8rem;
+        }
+
+        .hover-effect {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+
+        .hover-effect:hover {
+            background-color: var(--secondary-color);
+            transform: scale(1.05);
+        }
+
+        .visited-link:visited {
+            color: purple;
+        }
+
+        .active-link:active {
+            color: red;
+        }
+
+        /* === BLOG === */
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .blog-card {
+            background-color: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+     
+
+        .blog-card {
+            background-color: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }v
+
+        .blog-content {
+            padding: 1.5rem;
+        }
+
+        .blog-content h3 {
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .blog-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .read-more {
+            display: inline-block;
+            color: var(--secondary-color);
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 1rem;
+        }
+
+        .read-more:hover {
+            text-decoration: underline;
+        }
+
+        /* === ANCRES === */
+        .anchor-section {
+            padding-top: 80px;
+            margin-top: -80px;
+        }
+
+        .hero{
+        background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url(image/imagebac.jpg);
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-position: bottom;
+        height: 650px;
+        display: flex;
+        justify-content: center;
+        }
+        .about-image{
+             background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url(image/img3.jpg);
+            background-size: cover;
+        }
+
+        .gallery-item{
+              background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url(image/bibliotheque.jpg);
+        background-size: cover;
+        color: #FFF;
+
+        }
+    .gallery-item2{
+         background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url(image/cuisine.jpg);
+          background-size: cover;
+          color: #FFF;
+    }
+    .gallery-item3{
+       background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url(image/table.jpg);
+          background-size: cover;        
+         color: #FFF;
+    }
+    
+   .gallery-item4{
+     background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url(image/armoire.jpg);
+          background-size: cover;
+          color: #FFF;
+    }
+
+
+
+   
+
+    .service-img{
+
+          background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url(image/meublesurmesure.jpg);
+       background-size: cover;
+    }
+
+.service-img{
+
+          background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url(image/meublesurmesure.jpg);
+       background-size: cover;
+    }
+
+    .blog-img{
+             background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url(image/choixBOIS.jpg);
+       background-size: cover;   
+    }
+
+    .search-input{
+    font-family: var(--Roboto);
+    font-size: 1.1rem;
+    width: 100%;
+    outline: 0;
+    padding: 0.6rem 0;
+    border: none;
+}
+.search-input::placeholder{
+    text-transform: capitalize;
+}
+.search-btn{
+    width: 40px;
+    font-size: 1.1rem;
+    color: var(--dark);
+    border: none;
+    background: transparent;
+    outline: 0;
+    cursor: pointer;
+}
+
+
+
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-img">AM</div>
+                <div>
+                    <h1>Atelier MONARC</h1>
+                    <div class="devise">L'art du bois, la passion du détail</div>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#accueil" class="current-page">Accueil</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#realisations">Réalisations</a></li>
+                    <li><a href="#about">À propos</a></li>
+                    <li><a href="#blog">Blog</a></li>
+                    <li><a href="#partenaires">Partenaires</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="accueil">
+        <div class="container">
+            <h2>Créations sur mesure en bois</h2>
+            <p>Depuis plus de 20 ans, nous transformons vos idées en pièces uniques et durables</p>
+            <a href="#contact" class="btn">Demander un devis</a>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="anchor-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nos Services</h2>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-img">Meubles sur mesure</div>
+                    <div class="service-content">
+                        <h3>Meubles sur mesure</h3>
+                        <p>Création de meubles uniques adaptés à vos besoins et à votre espace. Nous travaillons avec vous pour concevoir des pièces qui s'intègrent parfaitement à votre intérieur.</p>
+                        <a href="#contact" class="read-more">Demander un devis →</a>
+
+                         <form>
+                          <input type = "text" class = "search-input" placeholder="find your food . . .">
+                          <button type = "submit" class = "search-btn">
+                          <i class = "fas fa-search"></i>
+                          </button>
+                        </form>
+
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-img">Agencement intérieur</div>
+                    <div class="service-content">
+                        <h3>Agencement intérieur</h3>
+                        <p>Conception et réalisation d'agencements sur mesure pour votre habitat. Bibliothèques, dressing, cuisine, nous créons des espaces de rangement optimisés.</p>
+                        <a href="#contact" class="read-more">Demander un devis →</a>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-img">Restauration</div>
+                    <div class="service-content">
+                        <h3>Restauration</h3>
+                        <p>Redonnez vie à vos meubles anciens avec notre expertise en restauration. Nous préservons le caractère authentique de vos pièces tout en les modernisant si nécessaire.</p>
+                        <a href="#contact" class="read-more">Demander un devis →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Réalisations -->
+    <section id="realisations" class="anchor-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nos Réalisations</h2>
+            </div>
+            <div class="gallery">
+                <div class="gallery-item">Bibliothèque sur mesure</div>
+                <div class="gallery-item2">Cuisine aménagée</div>
+                <div class="gallery-item3">Table en chêne massif</div>
+                <div class="gallery-item4">Armoire ancienne restaurée</div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- À propos -->
+    <section id="about" class="anchor-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>À propos de nous</h2>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Fondé en 2003, l'<strong>Atelier de Menuiserie</strong> est une entreprise familiale spécialisée dans la création de meubles sur mesure et l'agencement intérieur.</p>
+                    
+                    <div class="rounded-paragraph">
+                        <p>Notre philosophie est simple : allier <span class="bold-html">savoir-faire traditionnel</span> et <span class="bold-css">innovation technique</span> pour créer des pièces uniques qui allient <span class="italic-html">esthétique</span> et <span class="italic-css">fonctionnalité</span>.</p>
+                    </div>
+                    
+                    <p>Avec plus de deux décennies d'expérience, nous maîtrisons parfaitement les différentes essences de bois et leurs spécificités, ce qui nous permet de vous conseiller au mieux dans vos projets.</p>
+                    
+                    <h3>Notre équipe</h3>
+                    <ul>
+                        <li>Jean Dupont - Fondateur et Maître artisan</li>
+                        <li>Marie Martin - Designer et Responsable commerciale</li>
+                        <li>Thomas Leroy - Menuisier ébéniste</li>
+                        <li>Sophie Bernard - Apprentie menuisière</li>
+                    </ul>
+                    
+                    <h3>Nos valeurs</h3>
+                    <ul>
+                        <li>Qualité et durabilité</li>
+                        <li>Respect de l'environnement</li>
+                        <li>Innovation et créativité</li>
+                        
+                    </ul>
+                </div>
+                <div class="about-image">Notre atelier</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vision, Mission, Objectifs -->
+    <section class="anchor-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Notre Engagement</h2>
+            </div>
+            <div class="vm-grid">
+                <div class="vm-card">
+                    <div class="vm-icon">👁️</div>
+                    <h3>Notre Vision</h3>
+                    <p>Devenir la référence en matière de menuiserie sur mesure, reconnue pour notre excellence artisanale et notre approche durable.</p>
+                </div>
+                <div class="vm-card">
+                    <div class="vm-icon">🎯</div>
+                    <h3>Notre Mission</h3>
+                    <p>Transformer vos idées en créations uniques et durables, en alliant tradition et innovation pour un résultat d'exception.</p>
+                </div>
+                <div class="vm-card">
+                    <div class="vm-icon">📈</div>
+                    <h3>Nos Objectifs</h3>
+                    <p>Excellence artisanale, satisfaction client totale, développement durable et innovation constante dans nos techniques.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Barre de progression -->
+    <section>
+        <div class="container">
+            <h3>Progression de nos projets en cours</h3>
+            <div class="progress-container">
+                <div class="progress-bar">75%</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tableau -->
+    <section>
+        <div class="container">
+            <div class="table-container">
+                <table>
+                    <caption>Tarifs de nos services principaux</caption>
+                    <thead>
+                        <tr>
+                            <th>Service</th>
+                            <th>Description</th>
+                            <th>Prix moyen</th>
+                            <th>Délai moyen</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Meubles sur mesure</td>
+                            <td>Création de meubles adaptés à vos besoins</td>
+                            <td>À partir de 800€</td>
+                            <td>3-4 semaines</td>
+                        </tr>
+                        <tr>
+                            <td>Agencement intérieur</td>
+                            <td>Conception et installation d'agencements</td>
+                            <td>À partir de 1500€</td>
+                            <td>4-6 semaines</td>
+                        </tr>
+                        <tr>
+                            <td>Restauration de meubles</td>
+                            <td>Rénovation et restauration de meubles anciens</td>
+                            <td>À partir de 300€</td>
+                            <td>2-3 semaines</td>
+                        </tr>
+                        <tr>
+                            <td colspan="2">Consultation initiale</td>
+                            <td>Gratuite</td>
+                            <td>1 heure</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partenaires -->
+    <section id="partenaires" class="anchor-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nos Partenaires</h2>
+            </div>
+            <div class="partners-grid">
+                <div class="partner-logo">Bois & Cie</div>
+                <div class="partner-logo">Design Intérieur</div>
+                <div class="partner-logo">Artisanat France</div>
+                <div class="partner-logo">Ébénisterie Pro</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog -->
+    <section id="blog" class="anchor-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Derniers Articles</h2>
+            </div>
+            <div class="blog-grid">
+                <div class="blog-card">
+                    <div class="blog-img">Choisir son bois</div>
+                    <div class="blog-content">
+                        <h3>Comment choisir la bonne essence de bois pour votre projet</h3>
+                        <div class="blog-meta">
+                            <span>15 Mars 2023</span>
+                            <span>Conseils</span>
+                        </div>
+                        <p>Découvrez comment sélectionner l'essence de bois idéale pour votre projet de menuiserie...</p>
+                        <a href="#contact" class="read-more">Lire l'article →</a>
+                    </div>
+                </div>
+                <div class="blog-card">
+                    <div class="blog-img">Entretien meubles</div>
+                    <div class="blog-content">
+                        <h3>Entretenir vos meubles en bois : nos conseils experts</h3>
+                        <div class="blog-meta">
+                            <span>28 Février 2023</span>
+                            <span>Entretien</span>
+                        </div>
+                        <p>Apprenez les bonnes pratiques pour préserver la beauté et la durabilité de vos meubles en bois...</p>
+                        <a href="#contact" class="read-more">Lire l'article →</a>
+                    </div>
+                </div>
+                <div class="blog-card">
+                    <div class="blog-img">Tendances 2023</div>
+                    <div class="blog-content">
+                        <h3>Les tendances menuiserie et design bois 2023</h3>
+                        <div class="blog-meta">
+                            <span>10 Février 2023</span>
+                            <span>Tendances</span>
+                        </div>
+                        <p>Découvrez les nouvelles tendances en matière de menuiserie et design bois pour cette année...</p>
+                        <a href="#contact" class="read-more">Lire l'article →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Éléments de style CSS -->
+    <section>
+        <div class="container">
+            <div class="section-title">
+                <h2>Démonstrations techniques</h2>
+            </div>
+            
+            <div class="background-custom">
+                <h3>Arrière-plan personnalisé</h3>
+                <p>Cette section utilise un arrière-plan personnalisé défini en CSS.</p>
+            </div>
+            
+            <div class="background-image">
+                <h3>Arrière-plan avec image</h3>
+                <p>Cette section utilise une image comme arrière-plan.</p>
+            </div>
+            
+            <div class="positioned-element">
+                <h3>Élément avec positionnement CSS</h3>
+                <p>Cet élément utilise des propriétés de positionnement CSS.</p>
+            </div>
+            
+            <div>
+                <h3>Effets de survol</h3>
+                <p>Passez votre souris sur ces éléments :</p>
+                <div class="hover-effect">Effet de survol</div>
+                <p>Liens : <a href="#" class="visited-link">Lien visité</a> | <a href="#" class="active-link">Lien actif</a></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="anchor-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contactez-nous</h2>
+            </div>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Nos coordonnées</h3>
+                    <div class="contact-details">
+                        <p><i>📍</i> 123 Rue du Bois, 75000 Paris</p>
+                        <p><i>📞</i> 01 23 45 67 89</p>
+                        <p><i>✉️</i> <a href="mailto:contact@atelier-menuiserie.fr">contact@atelier-menuiserie.fr</a></p>
+                    </div>
+                    <h3>Horaires d'ouverture</h3>
+                    <div class="contact-details">
+                        <p>Lundi - Vendredi: 9h00 - 18h00</p>
+                        <p>Samedi: 9h00 - 12h00</p>
+                        <p>Dimanche: Fermé</p>
+                    </div>
+                    <h3>Suivez-nous</h3>
+                    <div class="social-links">
+                        <a href="#">FB</a>
+                        <a href="#">IG</a>
+                        <a href="#">PT</a>
+                        <a href="#">YT</a>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <h3>Demande de devis</h3>
+                    <form action="#" method="post">
+                        <div class="form-group">
+                            <label for="name">Nom complet</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Téléphone</label>
+                            <input type="tel" id="phone" name="phone">
+                        </div>
+                        <div class="form-group">
+                            <label for="service">Service intéressé</label>
+                            <select id="service" name="service">
+                                <option value="">Sélectionnez un service</option>
+                                <option value="meubles">Meubles sur mesure</option>
+                                <option value="agencement">Agencement intérieur</option>
+                                <option value="restauration">Restauration</option>
+                                <option value="autre">Autre</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Votre message</label>
+                            <textarea id="message" name="message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Envoyer la demande</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Atelier de Menuiserie</h3>
+                    <p>Créations sur mesure en bois depuis 2003.</p>
+                    <p>Expertise, qualité et passion du travail bien fait.</p>
+                    <p><strong>Devise :</strong> L'art du bois, la passion du détail</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Liens rapides</h3>
+                    <a href="#accueil">Accueil</a>
+                    <a href="#services">Services</a>
+                    <a href="#realisations">Réalisations</a>
+                    <a href="#about">À propos</a>
+                    <a href="#blog">Blog</a>
+                    <a href="#partenaires">Partenaires</a>
+                    <a href="#contact">Contact</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <p>123 Rue du Bois, 75000 Paris</p>
+                    <p>01 23 45 67 89</p>
+                    <a href="mailto:contact@atelier-menuiserie.fr">contact@atelier-menuiserie.fr</a>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Atelier de Menuiserie. Tous droits réservés.</p>
+                <div class="authors">
+                    <p>Étudiant 1 - MAT12345</p>
+                    <p>Étudiant 2 - MAT67890</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
